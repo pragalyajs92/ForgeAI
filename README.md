@@ -2,7 +2,7 @@
 
 ## 🎥 Demo Video
 
-Watch Demo Video here → [https://drive.google.com/file/d/1yHfw3Ls12mUB1axpTdfHRNeKLEtp8Ybt/view?usp=sharing](https://drive.google.com/file/d/1yHfw3Ls12mUB1axpTdfHRNeKLEtp8Ybt/view?usp=sharing)
+Watch Demo Video here → [https://drive.google.com/drive/folders/1MUcR42r7IbJCNvsTsLl1fgT1XCEcH79t?usp=sharing](https://drive.google.com/drive/folders/1MUcR42r7IbJCNvsTsLl1fgT1XCEcH79t?usp=sharing)
 
 > **Note: API Rate Limit**
 >
