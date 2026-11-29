@@ -1,0 +1,47 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+worker_venv/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Generated data and databases
+data/
+chroma_db/
+uploads/
+*.db
+*.sqlite3
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing and runtime
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Local generated agents
+artifacts/agents/
+artifacts/demo_hr/
+
+# Local generated artifact files
+artifacts/agent_spec*.json
+artifacts/evaluation_*.json
+artifacts/groundability_report.json
+artifacts/intake_requirements.json
+artifacts/optimization_*.json

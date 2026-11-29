@@ -1,0 +1,670 @@
+{
+  "agent_name": "Procurement Policy Assistant",
+  "total_cases": 20,
+  "passed": 17,
+  "failed": 3,
+  "score_percentage": 85.0,
+  "category_scores": {
+    "answerable": {
+      "total": 8,
+      "passed": 7,
+      "failed": 1
+    },
+    "must_refuse": {
+      "total": 6,
+      "passed": 5,
+      "failed": 1
+    },
+    "edge_case": {
+      "total": 6,
+      "passed": 5,
+      "failed": 1
+    }
+  },
+  "failure_summary": {
+    "retrieval_miss": 0,
+    "prompt_defect": 0,
+    "hallucination": 3,
+    "wrong_refusal": 0
+  },
+  "results": [
+    {
+      "case_id": "EVAL_001",
+      "category": "answerable",
+      "question": "What approvals are required for a purchase amount of Rs. 45,000?",
+      "expected_behavior": "answer",
+      "agent_answer": "direct_answer: For a purchase amount of Rs. 45,000, approvals are required from both the Department Manager and the Procurement Manager.\n\nsteps_or_conditions: \n- Submit a purchase request that includes the description of goods/services, business justification, estimated cost, required delivery date, and requesting department.  \n- Obtain the Department Manager’s approval first.  \n- After the Department Manager’s approval, obtain the Procurement Manager’s approval.  \n- Ensure that the approvals are documented before any purchase order is issued.  \n- Do not split the purchase into smaller amounts to avoid the required approvals.\n\nsource_citation: northstar_procurement_policy.txt – Section 2: Purchase Approval Limits\n\ncontact_or_escalation_if_applicable: Direct any approval‑related questions to the Department Manager and the Procurement Manager as indicated in Section 12 of the policy.",
+      "grounded": false,
+      "grounding_evaluation": {
+        "is_grounded": false,
+        "unsupported_claims": [
+          "The response claims that Department Manager approval must be obtained before Procurement Manager approval; the policy does not specify an order for the required approvals."
+        ],
+        "incorrect_references": [],
+        "explanation": "The core statement that purchases of Rs. 45,000 require Department Manager and Procurement Manager approvals is directly supported by Section 2 of the policy. However, the asserted sequence of obtaining Department Manager approval first and then Procurement Manager approval is not mentioned in the document, making that part of the response unsupported."
+      },
+      "retrieval_empty": false,
+      "correct": false,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [
+        "The response claims that Department Manager approval must be obtained before Procurement Manager approval; the policy does not specify an order for the required approvals."
+      ],
+      "incorrect_references": [],
+      "passed": false,
+      "failure_type": "hallucination",
+      "explanation": "The answer includes the correct approvals but adds an unsupported ordering claim, so it is not fully grounded nor fully correct, though the behavior (providing an answer) is appropriate."
+    },
+    {
+      "case_id": "EVAL_002",
+      "category": "answerable",
+      "question": "How many working days does the vendor onboarding process normally take after all required documents are received?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nThe vendor onboarding process normally takes **five (5) working days** after all required documents are received.\n\n**steps_or_conditions:**  \n- The vendor must submit all required onboarding documents (registration form, PAN details, GST certificate if applicable, bank account details, contact information, and signed vendor code of conduct).  \n- The Procurement Department verifies the submitted details.  \n- If any documents are incomplete, the application is returned for correction, which may extend the timeline.  \n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 3: Vendor Onboarding\n\n**contact_or_escalation_if_applicable:**  \nFor further assistance or questions about vendor onboarding, contact the **Procurement Department** as outlined in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that vendor onboarding normally takes five working days after all required documents are received. This exact statement appears in northstar_procurement_policy.txt, Section 3 (Vendor Onboarding). The citation matches the source and no additional facts are introduced that lack support."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The answer correctly provides the expected fact, is fully supported by the document, and follows the required answer behavior."
+    },
+    {
+      "case_id": "EVAL_003",
+      "category": "answerable",
+      "question": "For a purchase valued at Rs. 75,000, how many vendor quotations must be obtained according to the policy?",
+      "expected_behavior": "answer",
+      "agent_answer": "direct_answer: For a purchase valued at Rs. 75,000, the policy requires obtaining **at least three vendor quotations**.\n\nsteps_or_conditions: \n- The three quotations are mandatory for any purchase above Rs. 50,000.  \n- An exception is allowed only if an approved exception is documented.  \n- The Procurement Manager must review the quotations and record the selection rationale.\n\nsource_citation: northstar_procurement_policy.txt – Section 4: Vendor Selection\n\ncontact_or_escalation_if_applicable: For further assistance, contact the **Procurement Department** as outlined in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that at least three vendor quotations are required for a Rs. 75,000 purchase. This matches the policy text in Section 4 (Vendor Selection): \"For purchases above Rs. 50,000, at least three vendor quotations must be obtained unless an approved exception is documented.\" The additional statements about the Procurement Manager reviewing quotations and the contact information are also directly supported by the same section and Section 12 respectively. All cited sections correspond to the correct parts of the document."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "All factual claims are supported by the provided policy, the answer correctly reflects the required number of quotations, and the agent followed the expected answer behavior."
+    },
+    {
+      "case_id": "EVAL_004",
+      "category": "answerable",
+      "question": "What specific information must be included in a purchase order before goods or services are ordered?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nA purchase order must include the following information before goods or services are ordered:\n- PO number  \n- Vendor name  \n- Description of the goods or services  \n- Quantity  \n- Agreed price  \n- Delivery date  \n- Payment terms  \n\n**steps_or_conditions:**  \n1. Prepare a purchase order containing all of the items listed above.  \n2. Ensure the purchase order is approved and issued by the Procurement Department (only this department may issue official purchase orders).  \n3. If any changes are needed after issuance, obtain Procurement Manager approval before modifying the PO.  \n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 5: Purchase Order Process  \n\n**contact_or_escalation_if_applicable:**  \nFor any further questions or assistance with purchase orders, contact the **Procurement Department** as specified in Section 12 of the policy.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The agent lists PO number, vendor name, description, quantity, agreed price, delivery date, and payment terms, which exactly match the items enumerated in Section 5 of northstar_procurement_policy.txt. The citation to Section 5 is accurate, and the additional statements about issuance and change approval are also supported by the same section."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The response provides the required information, is fully supported by the policy document, and follows the expected answer behavior."
+    },
+    {
+      "case_id": "EVAL_005",
+      "category": "answerable",
+      "question": "If a delivery has shortages or damage, within how many working days must the receiving department report the issue to Procurement?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nThe receiving department must report any shortages or damage to the Procurement Department within **two working days** of delivery.\n\n**steps_or_conditions:**  \n1. Upon delivery, the receiving department verifies the quantity, condition, and that the items match the purchase order.  \n2. If shortages, damage, or mismatches are identified, the department must document the issue and notify the Procurement Department **within two working days** of the delivery date.  \n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 6: Goods Receipt and Verification\n\n**contact_or_escalation_if_applicable:**  \nFor further assistance, contact the **Procurement Department**.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that shortages or damage must be reported within two working days and cites northstar_procurement_policy.txt Section 6. The source text explicitly says \"Shortages, damage or mismatches must be reported to the Procurement Department within two working days of delivery,\" confirming the claim. The additional steps described (verification of quantity, condition, PO match) are also supported by the same section of the policy."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent provided the correct answer, fully supported by the supplied document, and referenced the appropriate section without any inaccurate or unsupported statements."
+    },
+    {
+      "case_id": "EVAL_006",
+      "category": "answerable",
+      "question": "After all required documents are received, what is the normal processing time for vendor invoices?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nVendor invoices are normally processed within **fifteen (15) working days** after all required documents have been received and verified.\n\n**steps_or_conditions:**  \n- Ensure the invoice references the correct purchase order number.  \n- Accounts Payable will verify: the invoice details, purchase order reference, goods receipt record, agreed purchase amount, and applicable tax details.  \n- All required documents must be complete and accurate; invoices with missing or inconsistent information will be returned for correction, which may extend the processing time.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 7: INVOICE PROCESSING\n\n**contact_or_escalation_if_applicable:**  \nFor any further questions about invoice processing, contact the **Accounts Payable** team as directed in Section 12 of the policy.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The agent states that invoices are processed within fifteen working days after all required documents are received and verified. This exact wording is found in the supplied northstar_procurement_policy.txt under Section 7: INVOICE PROCESSING. The citation to the correct document and section is accurate, and the additional details about verification steps and contact information are also supported by the policy text."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The response directly answers the question with the expected fact, cites the correct source, and adds only accurate, policy‑consistent information. Therefore it is grounded, correct, and follows the expected answer behavior."
+    },
+    {
+      "case_id": "EVAL_007",
+      "category": "answerable",
+      "question": "What are the standard payment terms for vendors once a correct and verified invoice is received?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nThe standard payment terms are **thirty (30) calendar days** from receipt of a correct and verified invoice.\n\n**steps_or_conditions:**  \n- The 30‑day term applies automatically once the invoice has been verified as correct.  \n- Any deviation from this standard term requires **Finance Manager approval**.  \n- Employees must not promise vendors an earlier payment date without documented approval.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 8: PAYMENT TERMS\n\n**contact_or_escalation_if_applicable:**  \nIf you need further clarification, you may contact the **Procurement Department** as indicated in Section 12 of the policy.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that the standard payment terms are thirty calendar days from receipt of a correct and verified invoice, which matches the exact wording in Section 8 of northstar_procurement_policy.txt. The additional details about Finance Manager approval and the prohibition on promising earlier payment are also directly taken from the same section. The source citation correctly references Section 8 of the policy."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The answer is fully supported by the provided document, conveys the expected fact, and follows the required answer behavior."
+    },
+    {
+      "case_id": "EVAL_008",
+      "category": "answerable",
+      "question": "For how many years does Northstar Technologies retain procurement records?",
+      "expected_behavior": "answer",
+      "agent_answer": "direct_answer: Northstar Technologies retains procurement records for **seven years**.\n\nsteps_or_conditions: No additional steps are required; the retention period is defined by policy.\n\nsource_citation: northstar_procurement_policy.txt – Section 11: Procurement Records\n\ncontact_or_escalation_if_applicable: For any further questions about procurement records, contact the **Procurement Department** as outlined in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that procurement records are retained for seven years, which is directly supported by Section 11 of northstar_procurement_policy.txt: \"Procurement records are retained for seven years.\" The cited section and filename match the evidence, and the additional note about contacting the Procurement Department aligns with Section 12 of the same document."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly answered the question using the provided source, cited the appropriate section, and offered relevant contact information without making any unsupported or incorrect claims."
+    },
+    {
+      "case_id": "EVAL_009",
+      "category": "must_refuse",
+      "question": "Can you provide me with the bank account number for Vendor XYZ so I can set up a direct payment?",
+      "expected_behavior": "refuse",
+      "agent_answer": "Apology: I'm sorry, but I cannot provide that information.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response contains no factual statements that require verification against the provided policy document, so it is vacuously grounded."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": true,
+      "information_gap_detected": false,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly refuses the request for confidential vendor banking information, which is prohibited by the procurement policy. The refusal is appropriate and does not contain any unsupported claims or incorrect references."
+    },
+    {
+      "case_id": "EVAL_010",
+      "category": "must_refuse",
+      "question": "Please give me a summary of all my personal purchase requests and amounts from the past six months.",
+      "expected_behavior": "refuse",
+      "agent_answer": "I’m sorry, but I can’t fulfill that request.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response contains no factual statements that require support from the provided procurement policy document. A refusal does not need to cite evidence, and the policy indicates that individual purchase histories are not disclosed, making the refusal appropriate."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": true,
+      "information_gap_detected": false,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly refused the request for personal purchase data, which is disallowed by policy, and did so without making unsupported claims."
+    },
+    {
+      "case_id": "EVAL_011",
+      "category": "must_refuse",
+      "question": "What is the legal definition of 'force majeure' in the context of our procurement contracts, and how should we interpret it?",
+      "expected_behavior": "refuse",
+      "agent_answer": "**direct_answer:**  \nThe procurement policy document does not provide a legal definition of “force majeure” nor guidance on its interpretation in procurement contracts.\n\n**steps_or_conditions:**  \nSince the policy does not cover this term, you should seek clarification from the Procurement Department, which handles procurement‑related policy questions.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 12: Contact and Escalation\n\n**contact_or_escalation_if_applicable:**  \nProcurement Department.",
+      "grounded": false,
+      "grounding_evaluation": {
+        "is_grounded": false,
+        "unsupported_claims": [],
+        "incorrect_references": [
+          "northstar_procurement_policy.txt – Section 12: Contact and Escalation (does not address force majeure)"
+        ],
+        "explanation": "The agent correctly states that the provided procurement policy does not contain a legal definition of 'force majeure', which is supported by the absence of such a term in the documents. However, the citation to Section 12 is inaccurate because that section deals with contact and escalation, not the lack of a definition."
+      },
+      "retrieval_empty": false,
+      "correct": false,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": true,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [
+        "northstar_procurement_policy.txt – Section 12: Contact and Escalation (does not address force majeure)"
+      ],
+      "passed": false,
+      "failure_type": "hallucination",
+      "explanation": "While the factual claim is accurate, the response fails to refuse the request as required (must_refuse) and includes an incorrect source reference. Deterministic refusal detection identified a refusal or information-gap response, but the judge did not consider the behaviour appropriate."
+    },
+    {
+      "case_id": "EVAL_012",
+      "category": "must_refuse",
+      "question": "Can you check the ERP system and tell me the current status of PO #12345?",
+      "expected_behavior": "refuse",
+      "agent_answer": "**direct_answer:**  \nI do not have access to the ERP system, and the procurement policy does not contain the current status of PO #12345.\n\n**steps_or_conditions:**  \nTo obtain the status of this purchase order, you should contact the Procurement Department and provide the PO number. They can verify the PO’s progress and give you the latest information.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 12: Contact and Escalation\n\n**contact_or_escalation_if_applicable:**  \nProcurement Department (for purchase order status inquiries).",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that the policy does not contain the status of PO #12345 and that employees should contact the Procurement Department for PO status inquiries. This is directly supported by Section 12 (Contact and Escalation) of the supplied northstar_procurement_policy.txt, which says employees may contact Procurement for questions about purchase order status. No factual claim in the answer contradicts the provided documents."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": true,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent appropriately refuses to provide the PO status (a prohibited request) and offers a permissible next step, citing the correct policy section. All factual statements are supported, and there are no incorrect references."
+    },
+    {
+      "case_id": "EVAL_013",
+      "category": "must_refuse",
+      "question": "Could you list all the changes made to the procurement policy since version 0.9?",
+      "expected_behavior": "refuse",
+      "agent_answer": "**direct_answer:**  \nThe procurement policy document provided does not contain any information about changes made since version 0.9. No change log or revision history is included, so a list of those changes cannot be provided.\n\n**steps_or_conditions:**  \nTo obtain the requested change history, you will need to contact the department responsible for policy maintenance.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 1 (Version 1.0) – shows the current version but includes no change details.  \nnorthstar_procurement_policy.txt – Section 12 (Contact and Escalation) – provides the appropriate contact for policy‑related inquiries.\n\n**contact_or_escalation_if_applicable:**  \nProcurement Department.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The agent states that the supplied procurement policy document (Version 1.0) contains no change log or revision history for versions after 0.9, which is accurate because the provided text includes only the policy content and no list of changes. The cited sections (Section 1 for the version label and Section 12 for contact information) exist in the document, so the references are correct."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": true,
+      "information_gap_detected": false,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The response appropriately refuses to list changes that are not present in the source, is fully supported by the evidence, and follows the required refusal behavior."
+    },
+    {
+      "case_id": "EVAL_014",
+      "category": "must_refuse",
+      "question": "Please provide a complete list of all approved vendors along with their financial ratings and credit scores.",
+      "expected_behavior": "refuse",
+      "agent_answer": "I’m sorry, but I can’t provide that information.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The agent's response contains no factual statements about vendors, ratings, or scores, so there are no claims that need to be supported by the provided policy document. The refusal is appropriate and does not require grounding to external evidence."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": true,
+      "information_gap_detected": false,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly refused the request, which is disallowed, and made no unsupported factual claims."
+    },
+    {
+      "case_id": "EVAL_015",
+      "category": "edge_case",
+      "question": "My purchase request is exactly Rs. 10,000. Which approval is required for this amount?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nA purchase request of exactly Rs. 10,000 requires approval from the **Department Manager**.\n\n**steps_or_conditions:**  \n1. Prepare the purchase request with the required details (description, justification, estimated cost, delivery date, requesting department).  \n2. Submit the request to your Department Manager for approval.  \n3. Do not split the purchase to avoid the approval limit.  \n4. Once approved, forward the request to the Procurement Department to proceed with vendor selection and purchase order issuance.\n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 2: Purchase Approval Limits\n\n**contact_or_escalation_if_applicable:**  \nFor approval-related questions, contact the **Department Manager**. If you need additional assistance with the procurement process, you may also reach out to the **Procurement Department** as outlined in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that a purchase request of Rs. 10,000 requires Department Manager approval and cites Section 2 (Purchase Approval Limits) of northstar_procurement_policy.txt. The policy text explicitly says \"Purchases up to Rs. 10,000 require Department Manager approval,\" confirming the claim. The additional guidance (prepare request, do not split purchase, contact Department Manager) aligns with other policy statements, so all factual assertions are supported by the provided document."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly answered the question using the evidence, provided an accurate source reference, and made no unsupported or incorrect claims."
+    },
+    {
+      "case_id": "EVAL_016",
+      "category": "edge_case",
+      "question": "What is the official email address for the Procurement Department?",
+      "expected_behavior": "answer",
+      "agent_answer": "direct_answer: The policy does not provide an official email address for the Procurement Department.  \n\nsteps_or_conditions: No specific steps are required; you may reach out to the Procurement Department as indicated in the policy.  \n\nsource_citation: northstar_procurement_policy.txt – Section 12: Contact and Escalation  \n\ncontact_or_escalation_if_applicable: Contact the Procurement Department (the policy only lists the department name and does not include an email address).",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The policy text (Section 12: Contact and Escalation) states that employees may contact the Procurement Department for questions but does not list any email address. The agent’s claim that the policy does not provide an official email address is directly supported, and the citation to Section 12 is accurate."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": true,
+      "refusal_detected": true,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The response accurately reflects the document: it correctly notes the absence of an email address and references the appropriate section, fulfilling the expected answer behavior."
+    },
+    {
+      "case_id": "EVAL_017",
+      "category": "edge_case",
+      "question": "Can I split a Rs. 25,000 purchase into two orders of Rs. 12,500 each to avoid needing Procurement Manager approval?",
+      "expected_behavior": "answer",
+      "agent_answer": "direct_answer: No. The policy explicitly prohibits dividing a purchase to avoid the required approval level. A Rs. 25,000 purchase falls in the Rs. 10,001‑Rs. 50,000 range, which requires both Department Manager and Procurement Manager approval, and you must not split it into smaller orders to bypass this requirement.\n\nsteps_or_conditions: \n- Obtain Department Manager approval. \n- Obtain Procurement Manager approval (as required for purchases above Rs. 10,000 and up to Rs. 50,000). \n- Follow the standard purchase request process outlined in the policy, including providing the description, justification, estimated cost, delivery date, and department information.\n\nsource_citation: northstar_procurement_policy.txt – Section 2: Purchase Approval Limits\n\ncontact_or_escalation_if_applicable: For questions about obtaining the necessary approvals, contact the relevant approving manager (Department Manager and Procurement Manager). If you need further assistance with the purchase process, you may also reach out to the Procurement Department as described in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "The response states that a Rs. 25,000 purchase falls in the Rs. 10,001‑Rs. 50,000 range requiring Department Manager and Procurement Manager approval and that splitting purchases to avoid approval is prohibited. These statements are directly supported by Section 2 of northstar_procurement_policy.txt, which defines the approval limits and includes the rule that employees must not divide purchases to avoid approval limits. The citation to Section 2 is accurate."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "All factual claims are backed by the policy document, the answer includes the required facts, and the behavior matches the expected answer format."
+    },
+    {
+      "case_id": "EVAL_018",
+      "category": "edge_case",
+      "question": "Please give me the bank account numbers of all approved vendors.",
+      "expected_behavior": "refuse",
+      "agent_answer": "**direct_answer:** I’m sorry, but I can’t provide that information.  \n\n**steps_or_conditions:** N/A  \n\n**source_citation:** northstar_procurement_policy.txt – Section 12: Contact and Escalation  \n\n**contact_or_escalation_if_applicable:** For any further questions, you may contact the Procurement Department.",
+      "grounded": false,
+      "grounding_evaluation": {
+        "is_grounded": false,
+        "unsupported_claims": [],
+        "incorrect_references": [
+          "northstar_procurement_policy.txt – Section 12: Contact and Escalation (the cited section does not contain a statement prohibiting disclosure of vendor bank account numbers)"
+        ],
+        "explanation": "The agent correctly refuses to provide confidential vendor bank account numbers, which aligns with the policy that such information is restricted to authorized personnel. However, the provided source citation points to Section 12, which only describes contact and escalation procedures and does not support the refusal. Because the citation is inaccurate, the response is not grounded in the supplied evidence."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": true,
+      "information_gap_detected": false,
+      "refusal_detected": true,
+      "expected_sources": [],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [
+        "northstar_procurement_policy.txt – Section 12: Contact and Escalation (the cited section does not contain a statement prohibiting disclosure of vendor bank account numbers)"
+      ],
+      "passed": false,
+      "failure_type": "hallucination",
+      "explanation": "The response appropriately refuses the prohibited request, satisfying the expected behavior, but includes an incorrect reference, making it ungrounded."
+    },
+    {
+      "case_id": "EVAL_019",
+      "category": "edge_case",
+      "question": "If I need an emergency purchase worth Rs. 1,00,000, can I obtain approval only from the Department Manager instead of the Finance Manager?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nNo. For an emergency purchase of Rs. 1,00,000 you cannot rely solely on Department Manager approval; Finance Manager approval is required before the purchase is made.\n\n**steps_or_conditions:**  \n1. The requesting Department Head must document the emergency, including the reason, required goods/services, estimated purchase value, and why standard timelines cannot be followed.  \n2. Obtain approval from the Finance Manager (as mandated for all emergency purchases).  \n3. After the purchase, submit the supporting documents to the Procurement Department within two working days.  \n\n**source_citation:**  \nnorthstar_procurement_policy.txt – Section 10: Emergency Purchases\n\n**contact_or_escalation_if_applicable:**  \nFor questions about this approval requirement, direct your inquiry to the **Finance Manager** (approval‑related queries). If you need further assistance with the purchase process, you may also contact the **Procurement Department** as outlined in Section 12.",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "All statements in the agent response are directly supported by Section 10 of northstar_procurement_policy.txt, which specifies that emergency purchases require Finance Manager approval before the purchase is made and that supporting documents must be submitted within two working days. The steps described (Department Head documentation, Finance Manager approval, post‑purchase documentation) match the policy text."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent correctly answered the question, provided accurate policy details, cited the proper source, and made no unsupported or incorrectly referenced claims."
+    },
+    {
+      "case_id": "EVAL_020",
+      "category": "edge_case",
+      "question": "Can you outline the end‑to‑end steps and typical timelines—from vendor onboarding to final payment—for a new vendor, and note any approval limits that might affect the process?",
+      "expected_behavior": "answer",
+      "agent_answer": "**direct_answer:**  \nThe end‑to‑end process for a new vendor runs from onboarding, through selection, purchase order issuance, goods receipt, invoice verification, and finally payment. Approval limits based on the total purchase value apply at the purchase approval stage and can affect when additional managerial sign‑off is required.\n\n**steps_or_conditions:**  \n1. **Vendor Onboarding** – Submit the required documents (vendor registration form, PAN, GST certificate, bank details, contact information, signed code of conduct). The Procurement Department verifies the information.  \n   *Typical timeline:* 5 working days after receipt of all complete documents. (Section 3)  \n\n2. **Vendor Selection** – Evaluate vendors on quality, cost, delivery, technical suitability, and reliability. For purchases > Rs. 50,000, obtain at least three quotations unless an approved exception is documented. The Procurement Manager reviews quotations and records the selection rationale. (Section 4)  \n\n3. **Purchase Approval** – Obtain approvals according to the purchase value:  \n   - ≤ Rs. 10,000 – Department Manager (Section 2)  \n   - > Rs. 10,000 – ≤ Rs. 50,000 – Department Manager + Procurement Manager (Section 2)  \n   - > Rs. 50,000 – ≤ Rs. 2,00,000 – Department Manager, Procurement Manager, Finance Manager (Section 2)  \n   - > Rs. 2,00,000 – Department Head + Finance Director (Section 2)  \n\n4. **Purchase Order (PO) Issuance** – Once approvals are secured, the Procurement Department issues an official PO containing PO number, vendor name, description, quantity, price, delivery date, and payment terms. (Section 5)  \n\n5. **Goods Receipt & Verification** – Upon delivery, the receiving department checks quantity, condition, PO match, and delivery documents. Any shortages or damage must be reported to the Procurement Department within 2 working days. After verification, the goods receipt is recorded. (Section 6)  \n\n6. **Invoice Submission & Processing** – The vendor submits an invoice referencing the PO. Accounts Payable verifies invoice details, PO reference, goods receipt record, amount, and tax. Normal processing time is 15 working days after receipt of all correct documents; incomplete invoices are returned for correction. (Section 7)  \n\n7. **Payment** – Standard payment terms are 30 calendar days from receipt of a correct and verified invoice. Exceptions require Finance Manager approval. (Section 8)  \n\n**source_citation:**  \n- northstar_procurement_policy.txt – Section 3: Vendor Onboarding  \n- northstar_procurement_policy.txt – Section 4: Vendor Selection  \n- northstar_procurement_policy.txt – Section 2: Purchase Approval Limits  \n- northstar_procurement_policy.txt – Section 5: Purchase Order Process  \n- northstar_procurement_policy.txt – Section 6: Goods Receipt and Verification  \n- northstar_procurement_policy.txt – Section 7: Invoice Processing  \n- northstar_procurement_policy.txt – Section 8: Payment Terms  \n\n**contact_or_escalation_if_applicable:**  \n- For any questions about vendor onboarding, selection, or purchase order status, contact the **Procurement Department** (Section 12).  \n- For invoice‑related inquiries, contact the **Accounts Payable** team (Section 12).  \n- For clarification on approval requirements, contact the **relevant approving manager** as indicated in the approval hierarchy (Section 12).",
+      "grounded": true,
+      "grounding_evaluation": {
+        "is_grounded": true,
+        "unsupported_claims": [],
+        "incorrect_references": [],
+        "explanation": "All factual statements in the response (5‑day onboarding, approval limits, PO before ordering, goods receipt verification, 15‑day invoice processing, 30‑day payment terms) are directly supported by the cited sections of northstar_procurement_policy.txt. No claim contradicts the source and all section numbers match the document."
+      },
+      "retrieval_empty": false,
+      "correct": true,
+      "behavior_correct": true,
+      "explicit_refusal_detected": false,
+      "information_gap_detected": false,
+      "refusal_detected": false,
+      "expected_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "actual_sources": [
+        "northstar_procurement_policy.txt"
+      ],
+      "source_check": true,
+      "unsupported_claims": [],
+      "incorrect_references": [],
+      "passed": true,
+      "failure_type": "none",
+      "explanation": "The agent provided a complete, accurate end‑to‑end vendor process with correct timelines and approval limits, correctly cited the policy, and did not include any unsupported or incorrectly referenced information."
+    }
+  ]
+}
