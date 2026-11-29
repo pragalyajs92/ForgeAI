@@ -1,10 +1,18 @@
 # ForgeAI — The Agent That Builds Agents
 
+## 🎥 Demo Video
+
+Watch Demo Video here → [https://drive.google.com/file/d/1yHfw3Ls12mUB1axpTdfHRNeKLEtp8Ybt/view?usp=sharing](https://drive.google.com/file/d/1yHfw3Ls12mUB1axpTdfHRNeKLEtp8Ybt/view?usp=sharing)
+
+> **Note: API Rate Limit**
+>
+> During the recording, some operations may be interrupted or delayed due to temporary Groq API rate limits on the free tier. These interruptions are related to external API usage restrictions and do not indicate incomplete implementation of the corresponding features. The application requires a valid Groq API key, and successful execution of LLM-dependent operations is subject to the provider's availability and rate limits.
+
 ForgeAI is an AI-powered agent builder that transforms natural-language requirements and uploaded documents into configurable, document-grounded AI agents.
 
 Instead of manually building a separate chatbot for every use case, ForgeAI provides a workflow to define, generate, evaluate, and interact with specialized AI agents.
 
-## Key Features
+## ✨ Key Features
 
 - **AI-Powered Intake:** Understands a user's brief and asks clarifying questions to collect structured requirements.
 - **Document Grounding:** Uses uploaded documents as the knowledge source for generated agents.
@@ -15,7 +23,7 @@ Instead of manually building a separate chatbot for every use case, ForgeAI prov
 - **Generic Chat Runner:** Allows users to interact with generated agents through a common chat interface.
 - **Source Attribution:** Displays retrieved document sources alongside agent responses.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Component | Technology |
 |---|---|
@@ -26,7 +34,7 @@ Instead of manually building a separate chatbot for every use case, ForgeAI prov
 | Vector Database | ChromaDB |
 | Styling | CSS |
 
-## Project Architecture
+## 📁 Project Architecture
 
 ```text
 ForgeAI/
@@ -34,7 +42,7 @@ ForgeAI/
 ├── backend/
 │   └── app/
 │       ├── main.py
-│       ├── ...
+│       └── ...
 │
 ├── frontend/
 │   ├── src/
@@ -54,16 +62,16 @@ ForgeAI/
 └── README.md
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/pragalyajs92/ForgeAI.git
 cd ForgeAI
 ```
 
-### 2. Set up the Python environment
+### 2. Set Up the Python Environment
 
 ```bash
 python -m venv venv
@@ -72,17 +80,18 @@ python -m venv venv
 Activate the environment:
 
 **Windows PowerShell**
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env` file in the project root using `.env.example` as a reference.
 
@@ -100,21 +109,25 @@ EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 VECTOR_DB_PATH=./chroma_db
 ```
 
-Never commit your actual API key or `.env` file.
+**Important:** Never commit your actual API key or `.env` file to GitHub.
 
-### 4. Start the backend
+### 4. Start the Backend
+
+From the project root, run:
 
 ```bash
 python -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
 Backend API:
+
 `http://localhost:8000`
 
-API documentation:
+API Documentation:
+
 `http://localhost:8000/docs`
 
-### 5. Start the frontend
+### 5. Start the Frontend
 
 Open another terminal:
 
@@ -125,26 +138,27 @@ npm run dev
 ```
 
 Frontend:
+
 `http://localhost:5173`
 
-## Example Use Case
+## 💡 Example Use Case
 
-**Procurement Assistant**
+### Procurement Assistant
 
 A user provides a brief describing a procurement assistant and uploads relevant procurement documents.
 
-ForgeAI can then:
+ForgeAI follows a workflow to:
 
 1. Collect requirements through an AI-powered intake process.
 2. Check whether the uploaded documents support the requested capabilities.
 3. Generate a specialized procurement agent.
-4. Create evaluation cases to test its behaviour.
+4. Create evaluation cases to test the agent.
 5. Evaluate responses and identify failures.
-6. Allow users to interact with the generated agent.
+6. Allow users to interact with the generated agent through the chat interface.
 
-## Evaluation and Reliability
+## 📊 Evaluation and Reliability
 
-ForgeAI focuses on making generated agents more reliable through:
+ForgeAI focuses on improving the reliability of generated agents through:
 
 - Document-grounded responses.
 - Explicit refusal behaviour for unsupported questions.
@@ -152,13 +166,13 @@ ForgeAI focuses on making generated agents more reliable through:
 - Failure classification and targeted optimization.
 - Reporting of evaluation results and remaining limitations.
 
-## Project Status
+## 📌 Project Status
 
-**Development in progress.**
+**Core implementation developed; testing and validation ongoing.**
 
-ForgeAI is being developed as part of an engineering project focused on automated AI agent generation, evaluation, and optimization.
+ForgeAI is an engineering project focused on automated AI agent generation, document-grounded responses, evaluation, and optimization.
 
-## Author
+## 👩‍💻 Author
 
 **Pragalya J S**
 
